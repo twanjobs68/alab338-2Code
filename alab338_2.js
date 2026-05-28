@@ -191,3 +191,89 @@ Product.printCount(); // Total products created: 4
 // Check static property 
 console.log("Total Products: " + Product.count); // 4
 
+//Task 4: Using Class Instances-Good
+/*********************************   */
+
+class Product {
+    static count = 0;
+
+    constructor(name, price) {
+        this.name = name;
+        this._price = price;// use a private-style backing field to store the actual price value, while price is the name of the getter/setter pair that provides controlled access to this value. This is a common convention to avoid naming conflicts between the property and its accessor methods.
+
+        Product.count++;
+    }
+
+    description() {
+        return `${this.name} costs $${this._price}`;// The description method provides a way to get a string representation of the product, including its name and price. It uses the _price property directly to ensure that it reflects the actual stored value, regardless of any logic that might be present in the getter or setter for price.
+    }
+
+    get price() {
+        return this._price;// The getter allows you to access the price value while keeping the actual storage (_price) private. This way, you can add logic in the setter to validate or modify the price before it is stored, without affecting how you access it through the getter.
+    }
+
+    set price(newPrice) {
+        if (newPrice < 0) {
+            console.log("Invalid price. Setting price to 0 instead.");// The setter allows you to control how the price is set. In this case, it checks if the new price is negative and, if so, it sets the price to 0 and logs a message. This ensures that the price of a product cannot be negative, which might be a business rule you want to enforce.
+            this._price = 0;// If the new price is valid (not negative), it simply updates the _price property with the new value. This allows you to maintain control over the price while still providing a simple interface for setting it through the price property.
+        } else {
+            this._price = newPrice;// If the new price is valid (not negative), it simply updates the _price property with the new value. This allows you to maintain control over the price while still providing a simple interface for setting it through the price property.
+        }
+    }
+
+    static printCount() {
+        console.log(`Total products created: ${Product.count}`);
+        return Product.count;
+    }
+}
+
+// ---------------- BOOK CLASS ----------------
+
+class Book extends Product {
+    constructor(name, price, author) {
+        super(name, price); // call parent constructor
+        this.author = author;// The author property is specific to the Book subclass and is initialized in the constructor after calling super() to ensure that the name and price properties are properly set up by the parent Product class.
+    }
+
+    // Override description()
+    description() {
+        return `${this.name} by ${this.author} costs $${this._price}`;// The description method is overridden in the Book subclass to provide a more specific string representation that includes the author of the book. It still uses the _price property directly to ensure it reflects the actual stored price, and it adds the author's name to the output for a more complete description of the book product.
+    }
+}
+/***********************************/
+const prod1 = new Product("Laptop", 1200);
+const prod2 = new Product("Phone", 800);
+
+const book1 = new Book("1984", 15, "George Orwell");
+const book2 = new Book("The Hobbit", 25, "J.R.R. Tolkien");
+
+// 1. Use setter to change book price
+book1.price = 20;        // valid update
+console.log(book1.price); // getter confirms update → 20
+
+book2.price = -10;       // invalid price update
+console.log(book2.price); // should be 0
+
+// 2. Show description() differences
+console.log(prod1.description()); // Laptop costs $1200
+console.log(prod2.description()); // Phone costs $800
+
+console.log(book1.description()); // 1984 by George Orwell costs $20
+console.log(book2.description()); // The Hobbit by J.R.R. Tolkien costs $0
+
+// 3. Show Book-difference)
+console.log("Book vs Product comparison:");
+console.log(prod1.description());
+console.log(book1.description());
+
+// 4. Static count accessed through both Product and Book
+console.log(Product.count); // total count (shared)
+console.log(Book.count);    // same value (inherited static property)
+
+// 5. Call static method from subclass to get total count
+Book.printCount(); // Total products created: 4
+
+// 6. Everything is consistent, static count reflects all instances created from both classes
+console.log(`Final count (Product): ${Product.count}`);
+console.log(`Final count (Book): ${Book.count}`);
+
