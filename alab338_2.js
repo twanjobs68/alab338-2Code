@@ -277,3 +277,52 @@ Book.printCount(); // Total products created: 4
 console.log(`Final count (Product): ${Product.count}`);
 console.log(`Final count (Book): ${Book.count}`);
 
+//Task 5: Classes vs Constructor Functions (conceptual)
+// /*JavaScript class syntax is essentially a cleaner, more structured layer on top of the older 
+// prototype-based system—it doesn’t replace prototypes, it just hides some of the complexity.
+
+// If you were using the older approach, you would define something like a constructor function 
+// for Product, and then attach shared methods (like description) to Product.prototype. That ensures 
+// all instances share the same function instead of creating a new copy each time. Getters and setters 
+// would also be defined using Object.defineProperty on the prototype, which is more verbose and harder to read.
+
+// When you write:
+
+// class Product { ... }
+
+// JavaScript still internally does something very similar:
+
+// nstructor method becomes the function that creates objects.
+// Methods like description() are placed on Product.prototype.
+// Instances created with new Product() still use prototype chaining under the hood.
+
+// So even though the syntax looks like traditional OOP from languages like Java or C#, 
+// it’s still fundamentally prototype-based inheritance.
+
+// Inheritance with extends also maps directly to prototype chaining:
+
+// Book extends Product means Book.prototype is linked to Product.prototype
+// super() is basically calling the parent constructor function in that chain
+
+// The key takeaway is:
+
+// JavaScript classes are mostly “syntax sugar” over prototypes, making the same underlying 
+// system easier to read, write, and reason about.
+
+// Once you understand this relationship, concepts like inheritance, method sharing, and 
+// static properties make a lot more sense because they’re all just different ways of 
+// managing the same prototype chain behavior.*/
+
+//MY ANSWER:
+//I haven’t used the older way of constructing functions or prototypes so I don’t 
+// have an opinion on how the class syntaxes I used relate to the older way of 
+// creating objects with constructor functions and prototypes.
+
+
+
+
+
+
+
+
+
